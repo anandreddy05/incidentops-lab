@@ -72,3 +72,7 @@ class OrderItem(Base):
     order: Mapped["Order"] = relationship(
         back_populates="items",
     )
+
+    @property
+    def subtotal(self) -> Decimal:
+        return self.unit_price * self.quantity

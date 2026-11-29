@@ -18,6 +18,8 @@ class JSONFormatter(logging.Formatter):
         if record.exc_info:
             log_entry["exception"] = self.formatException(record.exc_info)
 
+        if hasattr(record, "duration_ms"):
+            log_entry["duration_ms"] = record.duration_ms
         return json.dumps(log_entry)
 
 
