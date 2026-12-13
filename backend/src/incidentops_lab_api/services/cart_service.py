@@ -32,8 +32,6 @@ async def get_or_create_cart(
     await db.commit()
     await db.refresh(cart)
 
-    return cart
-
 
 async def add_item_to_cart(
     db: AsyncSession,
